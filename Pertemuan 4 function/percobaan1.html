@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Purchase System | Belanja Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --dark: #212529;
+            --light: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--dark);
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+            animation: shine 8s infinite linear;
+        }
+        
+        @keyframes shine {
+            0% { transform: rotate(30deg) translate(-10%, -10%); }
+            100% { transform: rotate(30deg) translate(10%, 10%); }
+        }
+        
+        .header h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-weight: 300;
+            position: relative;
+        }
+        
+        .content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .form-section {
+            animation: slideInLeft 0.6s ease-out;
+        }
+        
+        .result-section {
+            animation: slideInRight 0.6s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+            outline: none;
+            background-color: white;
+        }
+        
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .result-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .result-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .result-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .result-title i {
+            font-size: 24px;
+        }
+        
+        .result-item {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #e9ecef;
+            padding-bottom: 10px;
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .result-label {
+            font-weight: 500;
+            color: #6c757d;
+        }
+        
+        .result-value {
+            font-weight: 600;
+            text-align: right;
+        }
+        
+        .status-proses {
+            color: var(--warning);
+            background-color: rgba(248, 150, 30, 0.1);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .status-bayar {
+            color: var(--success);
+            background-color: rgba(76, 201, 240, 0.1);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .price {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .discount {
+            color: var(--danger);
+            font-weight: 700;
+        }
+        
+        .total {
+            font-size: 18px;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #e9ecef;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6c757d;
+        }
+        
+        .empty-state i {
+            font-size: 50px;
+            margin-bottom: 15px;
+            color: #e9ecef;
+        }
+        
+        .empty-state p {
+            font-size: 16px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-section, .result-section {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2><i class="fas fa-shopping-cart"></i> Sistem Pembelian Modern</h2>
+            <p>Isi formulir untuk menghitung total pembelian Anda</p>
+        </div>
+        
+        <div class="content">
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="namaBarang"><i class="fas fa-box"></i> Nama Barang</label>
+                    <input type="text" id="namaBarang" class="form-control" placeholder="Contoh: Laptop Gaming">
+                </div>
+                
+                <div class="form-group">
+                    <label for="kodeBarang"><i class="fas fa-barcode"></i> Kode Barang</label>
+                    <input type="text" id="kodeBarang" class="form-control" placeholder="Contoh: LP-001">
+                </div>
+
+                <div class="form-group">
+                    <label for="hargaBarang"><i class="fas fa-tag"></i> Kategori</label>
+                    <input type="number" id="hargaBarang" class="form-control" placeholder="Elektronik">
+            
+                </div>
+                
+                <div class="form-group">
+                    <label for="hargaBarang"><i class="fas fa-tag"></i> Harga Barang (Rp)</label>
+                    <input type="number" id="hargaBarang" class="form-control" placeholder="Contoh: 15000000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="jumlahBarang"><i class="fas fa-cubes"></i> Jumlah Barang</label>
+                    <input type="number" id="jumlahBarang" class="form-control" placeholder="Contoh: 2">
+                </div>
+                
+                <div class="form-group">
+                    <label for="status"><i class="fas fa-info-circle"></i> Status Pembelian</label>
+                    <select id="status" class="form-control">
+                        <option value="proses">Proses</option>
+                        <option value="sudah bayar">Sudah Bayar</option>
+                    </select>
+                </div>
+                
+                <button class="btn" onclick="hitungPembelian()">
+                    <i class="fas fa-calculator"></i> Hitung Pembelian
+                </button>
+            </div>
+            
+            <div class="result-section">
+                <div class="result-card" id="hasil">
+                    <div class="empty-state">
+                        <i class="fas fa-receipt"></i>
+                        <p>Hasil perhitungan akan muncul di sini setelah Anda mengisi formulir dan menekan tombol "Hitung Pembelian"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function hitungPembelian() {
+            let nama = document.getElementById("namaBarang").value;
+            let kode = document.getElementById("kodeBarang").value;
+            let harga = parseInt(document.getElementById("hargaBarang").value);
+            let jumlah = parseInt(document.getElementById("jumlahBarang").value);
+            let status = document.getElementById("status").value;
+
+            if (!nama || !kode || isNaN(harga) || isNaN(jumlah)) {
+                alert("Harap isi semua field dengan benar!");
+                return;
+            }
+
+            let diskon = 0;
+
+            // Perkondisian: Diskon jika harga >= 10 juta
+            if (harga >= 10000000) {
+                diskon = 500000 * jumlah;
+            }
+
+            let totalHarga = harga * jumlah;
+            let totalSetelahDiskon = totalHarga - diskon;
+
+            // Warna status
+            let statusClass = (status === "proses") ? "status-proses" : "status-bayar";
+            let statusIcon = (status === "proses") ? "fas fa-sync-alt" : "fas fa-check-circle";
+
+            document.getElementById("hasil").innerHTML = `
+                <h3 class="result-title"><i class="fas fa-receipt"></i> Detail Pembelian</h3>
+                
+                <div class="result-item">
+                    <span class="result-label">Nama Barang:</span>
+                    <span class="result-value">${nama}</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Kode Barang:</span>
+                    <span class="result-value">${kode}</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Harga Satuan:</span>
+                    <span class="result-value price">Rp ${harga.toLocaleString('id-ID')}</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Jumlah:</span>
+                    <span class="result-value">${jumlah} unit</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Total Harga:</span>
+                    <span class="result-value price">Rp ${totalHarga.toLocaleString('id-ID')}</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Diskon:</span>
+                    <span class="result-value discount">- Rp ${diskon.toLocaleString('id-ID')}</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Status:</span>
+                    <span class="result-value"><span class="${statusClass}"><i class="${statusIcon}"></i> ${status}</span></span>
+                </div>
+                
+                <div class="result-item total">
+                    <span class="result-label">Total Pembayaran:</span>
+                    <span class="result-value">Rp ${totalSetelahDiskon.toLocaleString('id-ID')}</span>
+                </div>
+            `;
+            
+            // Add animation to result card
+            const resultCard = document.querySelector('.result-card');
+            resultCard.style.animation = 'none';
+            setTimeout(() => {
+                resultCard.style.animation = 'fadeIn 0.5s ease-out';
+            }, 10);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Latihan Pengulangan Angkot - Warna Inline</title>
+</head>
+<body>
+  <h2>Latihan 1 - Pengulangan Angkot</h2>
+
+  <!-- Tempat output daftar angkot -->
+  <div id="output"></div>
+
+  <script>
+    // jumlah total angkot (1 sampai 15)
+    const totalAngkot = 15;
+
+    // elemen tempat menampilkan hasil
+    const outputDiv = document.getElementById('output');
+
+    // daftar nomor yang sesuai tiap status (sesuai koreksimu)
+    const tersediaList = [1, 2, 3, 4, 5, 7, 11, 13];
+    const serviceList  = [6, 9];
+    // nomor lain dianggap "tidak tersedia"
+
+    // loop dari 1 sampai 15
+    for (let no = 1; no <= totalAngkot; no++) {
+      let statusText;
+      let warna; // warna teks yang akan dipakai (inline)
+
+      if (tersediaList.includes(no)) {
+        statusText = 'tersedia';
+        warna = 'black';   // warna hitam untuk tersedia
+      } else if (serviceList.includes(no)) {
+        statusText = 'sedang service';
+        warna = 'blue';    // warna biru untuk service
+      } else {
+        statusText = 'tidak tersedia';
+        warna = 'red';     // warna merah untuk tidak tersedia
+      }
+
+      // buat elemen <p>, isi teks, atur warna secara inline, lalu tampilkan
+      const p = document.createElement('p');
+      p.textContent = `Angkot no ${no} ${statusText}`;
+      p.style.color = warna;      // inline styling -> tidak menggunakan file CSS
+      outputDiv.appendChild(p);
+    }
+  </script>
+</body>
+</html>

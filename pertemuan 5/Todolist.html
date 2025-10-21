@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .input-group {
+            display: flex;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        #taskInput {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        #taskInput:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        #addBtn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        #addBtn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        #taskList {
+            list-style: none;
+        }
+
+        #taskList li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        #taskList li:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .task-content {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .task-text {
+            margin-left: 10px;
+            flex: 1;
+        }
+
+        .completed .task-text {
+            text-decoration: line-through;
+            color: #6c757d;
+        }
+
+        .delete {
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .delete:hover {
+            background-color: #d1144a;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--success);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #e9ecef;
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state img {
+            width: 100px;
+            opacity: 0.7;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .input-group {
+                flex-direction: column;
+            }
+            
+            #addBtn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+      <!--Pembungkus elemen-->
+        <h1>Daftar Tugas</h1>
+        
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Tambah Tugas...">
+            <button id="addBtn">Add</button>
+        </div>
+        
+        <ul id="taskList">
+            <!--Daftar tugas-->
+            <div class="empty-state">
+                <!--Tampilan tugas kosong-->
+                <img src="https://cdn-icons-png.flaticon.com/512/4076/4076478.png" alt="No tasks">
+                <h3>Tugas Kosong</h3>
+                <p>Tambahkan Tugas Pertama</p>
+            </div>
+        </ul>
+        
+        <div class="stats">
+            <span id="totalTasks">0 Tugas</span>
+            <span id="completedTasks">0 Lengkap</span>
+            <!--Jumlah tugas yang sudah selesai-->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // DOM Elements
+            const taskInput = document.getElementById("taskInput");
+            const addBtn = document.getElementById("addBtn");
+            const taskList = document.getElementById("taskList");
+            const totalTasksSpan = document.getElementById("totalTasks");
+            const completedTasksSpan = document.getElementById("completedTasks");
+            const emptyState = document.querySelector(".empty-state");
+            
+            // Load tasks from localStorage
+            loadTasks();
+            
+            // Event Listeners
+            addBtn.addEventListener("click", addTask);
+            taskInput.addEventListener("keypress", function(e) {
+                if (e.key === "Enter") addTask();
+            });
+            
+            // Functions
+            function addTask() {
+                const taskText = taskInput.value.trim();
+                
+                if (taskText === "") {
+                    showError("Task cannot be empty!");
+                    return;
+                }
+                
+                createTaskElement(taskText);
+                taskInput.value = "";
+                saveTasks();
+                updateStats();
+                
+                // Hide empty state if it's the first task
+                if (emptyState) {
+                    emptyState.style.display = "none";
+                }
+            }
+            
+            function createTaskElement(taskText) {
+                const li = document.createElement("li");
+                
+                // Checkbox
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.className = "checkbox";
+                checkbox.addEventListener("change", function() {
+                    li.classList.toggle("completed", this.checked);
+                    saveTasks();
+                    updateStats();
+                });
+                
+                // Task text
+                const spanText = document.createElement("span");
+                spanText.className = "task-text";
+                spanText.textContent = taskText;
+                
+                // Delete button
+                const delBtn = document.createElement("button");
+                delBtn.className = "delete";
+                delBtn.innerHTML = "&times;";
+                delBtn.addEventListener("click", function() {
+                    li.remove();
+                    saveTasks();
+                    updateStats();
+                    
+                    // Show empty state if no tasks left
+                    if (taskList.children.length === 1 && taskList.querySelector(".empty-state")) {
+                        emptyState.style.display = "block";
+                    }
+                });
+                
+                // Task content container
+                const taskContent = document.createElement("div");
+                taskContent.className = "task-content";
+                taskContent.appendChild(checkbox);
+                taskContent.appendChild(spanText);
+                
+                // Assemble the task
+                li.appendChild(taskContent);
+                li.appendChild(delBtn);
+                
+                // Add to the list
+                if (taskList.querySelector(".empty-state")) {
+                    taskList.innerHTML = "";
+                }
+                taskList.appendChild(li);
+                
+                // Animation
+                li.style.opacity = "0";
+                setTimeout(() => {
+                    li.style.opacity = "1";
+                }, 10);
+            }
+            
+            function showError(message) {
+                const error = document.createElement("div");
+                error.className = "error-message";
+                error.textContent = message;
+                error.style.color = "var(--danger)";
+                error.style.marginBottom = "10px";
+                error.style.textAlign = "center";
+                
+                const container = document.querySelector(".container");
+                const h1 = document.querySelector("h1");
+                container.insertBefore(error, h1.nextSibling);
+                
+                setTimeout(() => {
+                    error.remove();
+                }, 3000);
+            }
+            
+            function saveTasks() {
+                const tasks = [];
+                document.querySelectorAll("#taskList li").forEach(li => {
+                    tasks.push({
+                        text: li.querySelector(".task-text").textContent,
+                        completed: li.querySelector(".checkbox").checked
+                    });
+                });
+                localStorage.setItem("tasks", JSON.stringify(tasks));
+            }
+            
+            function loadTasks() {
+                const savedTasks = JSON.parse(localStorage.getItem("tasks")) || [];
+                
+                if (savedTasks.length > 0) {
+                    taskList.innerHTML = "";
+                    emptyState.style.display = "none";
+                    
+                    savedTasks.forEach(task => {
+                        const li = createTaskElement(task.text);
+                        if (task.completed) {
+                            li.classList.add("completed");
+                            li.querySelector(".checkbox").checked = true;
+                        }
+                    });
+                }
+                
+                updateStats();
+            }
+            
+            function updateStats() {
+                const totalTasks = document.querySelectorAll("#taskList li").length;
+                const completedTasks = document.querySelectorAll("#taskList li.completed").length;
+                
+                totalTasksSpan.textContent = `${totalTasks} ${totalTasks === 1 ? 'task' : 'tasks'}`;
+                completedTasksSpan.textContent = `${completedTasks} completed`;
+            }
+        });
+    </script>
+</body>
+</html>

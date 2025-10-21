@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Permainan Suit</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+      width: 400px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+/*pilihan batu,gunting,kertas*/
+    select {
+      padding: 8px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin: 10px 0;
+      width: 100%;
+    }
+
+    button {
+      background-color: crimson;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: darkgray;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    /* Warna hasil */
+    .win {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .lose {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .draw {
+      background-color: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeeba;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Permainan Suit <br>(Gunting, Batu, Kertas)</h2>
+
+    <label for="playerChoice">Pilih:</label>
+    <select id="playerChoice">
+      <option value="Batu">Batu</option>
+      <option value="Gunting">Gunting</option>
+      <option value="Kertas">Kertas</option>
+    </select>
+
+    <button onclick="playGame()">Mainkan</button>
+<!--result menampilkan hasil game-->
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    function playGame() {
+      const playerChoice = document.getElementById("playerChoice").value;
+      const choices = ["Batu", "Gunting", "Kertas"];
+      const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+
+/*resultclass yaitu class CSS untuk memberi warna hasil*/ 
+      let resultText = "";
+      let resultClass = "";
+
+      if (playerChoice === computerChoice) {
+        resultText = `Seri! Kalian berdua memilih ${playerChoice}`;
+        resultClass = "draw";
+      } else if (
+        (playerChoice === "Batu" && computerChoice === "Gunting") ||
+        (playerChoice === "Gunting" && computerChoice === "Kertas") ||
+        (playerChoice === "Kertas" && computerChoice === "Batu")
+      ) {
+        resultText = `Kamu Menang! ${playerChoice} mengalahkan ${computerChoice}`;
+        resultClass = "win";
+      } else {
+        resultText = `Kamu Kalah! ${computerChoice} mengalahkan ${playerChoice}`;
+        resultClass = "lose";
+      }
+
+      const resultDiv = document.getElementById("result");
+      resultDiv.textContent = resultText;
+      resultDiv.className = `result ${resultClass}`;
+    }
+  </script>
+</body>
+</html>

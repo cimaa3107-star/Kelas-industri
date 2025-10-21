@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan 1 - variable Javascript</title>
+</head>
+<body>
+    <h1 id="myBiodata"></h1>
+
+    <script>
+        const namaLengkap = "Risma Hermawati"
+        const tempat_tanggal_lahir = "Cilacap, 19 Januari 2009"
+        let umur = 16
+        let kontribusi = "Kerjasama dengan rekan"
+        let kemampuan = "HTML dan UI/UX Dasar"
+        let citaCita = "yang bisa mendalami dunia IT dan memahami semua bahasa pemrograman"
+
+        document.getElementById('myBiodata').innerHTML = 
+        'Perkenalkan nama saya <span style="color:red">' + namaLengkap + "</span>" + 
+        ' umur saya <span style="color:red">' + umur + "</span>" + 
+        ' tahun Saya lahir di <span style="color:red">' + tempat_tanggal_lahir + "</span>" + 
+        ' Saya dapat <span style="color:red">' + kontribusi + "</span>" + 
+        ' Saya mempunyai kemampuan <span style="color:red">' + kemampuan + "</span>" + 
+        ' Saya mempunyai impian menjadi seorang <span style="color:red">' + citaCita + "</span>" ;
+    </script>
+    
+</body>
+</html>

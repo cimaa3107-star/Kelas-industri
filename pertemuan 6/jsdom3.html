@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manipulasi DOM</title>
+</head>
+<body>
+    <h2>Daftar Buku : </h2>
+    <ul id="list">
+       <li>Buku Bahasa Indonesia</li>
+       <li>Buku Bahasa Inggris</li>
+       <li>Buku Bahasa Arab</li>
+       <li>Buku Bahasa Jepang</li>
+    </ul>
+    <button onclick="tambahBuku()">Tambah!</button>
+<input type="text" id="inputBuku" placeholder="masukkan nama buku">
+    <script>
+        function tambahBuku(){
+            const nextBuku = document.createElement("li");
+            nextBuku.textContent = "Buku Matematika";
+            document.getElementById("list").appendChild(nextBuku);
+        }
+    </script>
+</body>
+</html>
